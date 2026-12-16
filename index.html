@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffe8f0" />
+    <title>A secret for you 💌</title>
+    <style>
+      :root {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #664452;
+        background: #fff3f7;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --pink: #e783a8;
+        --pink-dark: #c45c85;
+        --soft-pink: #fff0f5;
+      }
+
+      * { box-sizing: border-box; }
+      body { min-width: 320px; min-height: 100vh; margin: 0; overflow: hidden; }
+      button { font: inherit; -webkit-tap-highlight-color: transparent; }
+
+      .desktop {
+        position: relative;
+        display: grid;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        place-items: center;
+        overflow: hidden;
+        padding: 28px 16px;
+        background:
+          radial-gradient(ellipse at 15% 15%, #ffd9e7 0, transparent 34%),
+          radial-gradient(ellipse at 85% 85%, #ffe1d2 0, transparent 35%),
+          linear-gradient(135deg, #fff8fb, #ffeef4 55%, #fff8f1);
+        transition: opacity .65s ease, transform .65s ease, visibility .65s;
+      }
+
+      .sticker {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .flower {
+        color: #e796b4;
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        opacity: .73;
+        animation: sway 5s ease-in-out infinite;
+      }
+
+      .flower-a { top: 9%; left: 7%; }
+      .flower-b { right: 7%; bottom: 8%; animation-delay: -2.5s; }
+      .tiny-heart { color: #df86a6; font-size: 1.8rem; animation: float 4s ease-in-out infinite; }
+      .heart-a { top: 24%; right: 17%; }
+      .heart-b { bottom: 22%; left: 15%; animation-delay: -1.6s; }
+      .sparkle { color: #d3a250; font-size: 1.5rem; }
+      .sparkle-a { top: 18%; left: 23%; }
+      .sparkle-b { right: 23%; bottom: 20%; }
+
+      .mac-window {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 462px);
+        overflow: hidden;
+        border: 1px solid #fff;
+        border-radius: 20px;
+        background: #ffffffbd;
+        box-shadow: 0 28px 90px #9a526e2b, 0 4px 16px #9a526e12;
+        backdrop-filter: blur(18px);
+        animation: appear .7s cubic-bezier(.2,.8,.2,1) both;
+      }
+
+      .titlebar {
+        position: relative;
+        display: flex;
+        height: 43px;
+        align-items: center;
+        padding: 0 15px;
+        border-bottom: 1px solid #f3e5ea;
+        background: #ffffffc9;
+      }
+
+      .traffic { display: flex; gap: 7px; }
+      .traffic i { width: 11px; height: 11px; border-radius: 50%; }
+      .traffic i:nth-child(1) { background: #ff605c; }
+      .traffic i:nth-child(2) { background: #ffbd44; }
+      .traffic i:nth-child(3) { background: #00ca4e; }
+      .window-name {
+        position: absolute;
+        left: 50%;
+        color: #ad8b99;
+        font-size: .73rem;
+        letter-spacing: .03em;
+        transform: translateX(-50%);
+      }
+
+      .phone {
+        padding: 30px clamp(22px, 7vw, 42px) 25px;
+        text-align: center;
+      }
+
+      .lock-icon {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        place-items: center;
+        margin: 0 auto 13px;
+        border: 1px solid #f4dce6;
+        border-radius: 19px;
+        background: linear-gradient(145deg, #fff, #ffeaf2);
+        box-shadow: 0 7px 16px #ce73931c;
+        font-size: 1.55rem;
+        animation: bob 3.5s ease-in-out infinite;
+      }
+
+      h1 {
+        margin: 0 0 7px;
+        color: #8d4a65;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.55rem, 6vw, 2rem);
+        font-weight: 500;
+        letter-spacing: -.035em;
+      }
+
+      .subheading { margin: 0; color: #ac8796; font-size: .88rem; }
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 17px;
+        margin: 22px 0 17px;
+      }
+
+      .dot {
+        width: 13px;
+        height: 13px;
+        border: 1.5px solid #dc9ab1;
+        border-radius: 50%;
+        background: #fff9fb;
+        transition: background .16s, transform .16s;
+      }
+
+      .dot.filled { border-color: var(--pink); background: var(--pink); transform: scale(1.08); }
+      .message {
+        min-height: 1.4em;
+        margin: 0 0 11px;
+        color: var(--pink-dark);
+        font-size: .82rem;
+      }
+
+      .keypad {
+        display: grid;
+        width: min(100%, 282px);
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px 20px;
+        margin: 0 auto;
+      }
+
+      .key {
+        display: flex;
+        width: 70px;
+        height: 70px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        justify-self: center;
+        padding: 0;
+        border: 1px solid #ffffff;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #fff, #fff8fb);
+        box-shadow: 0 4px 12px #9a526e14, inset 0 1px 0 #fff;
+        color: #70495a;
+        cursor: pointer;
+        transition: background .15s, box-shadow .15s, transform .15s;
+      }
+
+      .key:hover { background: #fff0f5; box-shadow: 0 7px 17px #9a526e21; transform: translateY(-2px); }
+      .key:active { background: #f9dce7; transform: scale(.94); }
+      .key:focus-visible, .delete-key:focus-visible { outline: 3px solid #cc7292; outline-offset: 3px; }
+      .digit { font-size: 1.55rem; font-weight: 400; line-height: 1.1; }
+      .letters { min-height: 11px; margin-top: 3px; color: #b28b9b; font-size: .49rem; font-weight: 600; letter-spacing: .16em; }
+      .delete-key {
+        display: block;
+        margin: 14px auto 0;
+        padding: 6px 12px;
+        border: 0;
+        background: transparent;
+        color: #a97a8c;
+        cursor: pointer;
+        font-size: .77rem;
+      }
+
+      .footer-note { margin: 13px 0 0; color: #bf9cac; font-size: .7rem; }
+
+      #surprise {
+        position: fixed;
+        z-index: 5;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        border: 0;
+        background: #050205;
+        opacity: 0;
+        transition: opacity .75s ease;
+      }
+
+      #surprise:not([hidden]) { display: block; opacity: 1; }
+      body.unlocked .desktop { visibility: hidden; opacity: 0; transform: scale(1.025); }
+
+      .shake { animation: shake .34s ease-in-out; }
+      @keyframes appear { from { opacity: 0; transform: translateY(13px) scale(.98); } to { opacity: 1; transform: none; } }
+      @keyframes sway { 0%, 100% { rotate: -8deg; } 50% { rotate: 8deg; } }
+      @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+      @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      @keyframes shake { 25% { translate: -7px 0; } 50% { translate: 7px 0; } 75% { translate: -4px 0; } }
+
+      @media (max-height: 720px) {
+        .phone { padding-top: 12px; padding-bottom: 9px; }
+        .lock-icon { width: 38px; height: 38px; margin-bottom: 6px; border-radius: 14px; font-size: 1.3rem; }
+        h1 { margin-bottom: 5px; font-size: 1.55rem; }
+        .subheading { font-size: .79rem; }
+        .dots { gap: 14px; margin: 11px 0 8px; }
+        .dot { width: 11px; height: 11px; }
+        .message { margin-bottom: 7px; font-size: .76rem; }
+        .keypad { width: 252px; gap: 4px 12px; }
+        .key { width: 50px; height: 50px; }
+        .digit { font-size: 1.35rem; }
+        .letters { margin-top: 1px; font-size: .43rem; }
+        .delete-key { margin-top: 4px; padding: 3px 10px; }
+        .footer-note { margin-top: 4px; }
+      }
+
+      @media (max-width: 430px) {
+        .desktop { padding: 16px 10px; }
+        .mac-window { border-radius: 18px; }
+        .phone { padding-right: 20px; padding-left: 20px; }
+        .keypad { gap: 8px 12px; }
+        .flower-a { top: 3%; left: 2%; }
+        .flower-b { right: 1%; bottom: 2%; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="desktop">
+      <span class="sticker flower flower-a" aria-hidden="true">✿</span>
+      <span class="sticker flower flower-b" aria-hidden="true">❀</span>
+      <span class="sticker tiny-heart heart-a" aria-hidden="true">♥</span>
+      <span class="sticker tiny-heart heart-b" aria-hidden="true">♡</span>
+      <span class="sticker sparkle sparkle-a" aria-hidden="true">✦</span>
+      <span class="sticker sparkle sparkle-b" aria-hidden="true">✧</span>
+
+      <section class="mac-window" id="lock-window" aria-label="Passcode entry">
+        <header class="titlebar">
+          <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-name">a tiny secret for you ♡</span>
+        </header>
+        <div class="phone">
+          <div class="lock-icon" aria-hidden="true">💌</div>
+          <h1>Enter The Password Bacchaa 👀🤭</h1>
+          <p class="subheading">Your little surprise is just a secret away</p>
+
+          <div class="dots" id="passcode-dots" role="img" aria-label="Four-digit passcode, empty">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="message" id="message" aria-live="polite">A tiny hint: it's the special code you know ✨</p>
+
+          <div class="keypad" id="keypad" aria-label="Passcode keypad">
+            <button class="key" type="button" data-key="1" aria-label="1"><span class="digit">1</span><span class="letters">&nbsp;</span></button>
+            <button class="key" type="button" data-key="2" aria-label="2, ABC"><span class="digit">2</span><span class="letters">ABC</span></button>
+            <button class="key" type="button" data-key="3" aria-label="3, DEF"><span class="digit">3</span><span class="letters">DEF</span></button>
+            <button class="key" type="button" data-key="4" aria-label="4, GHI"><span class="digit">4</span><span class="letters">GHI</span></button>
+            <button class="key" type="button" data-key="5" aria-label="5, JKL"><span class="digit">5</span><span class="letters">JKL</span></button>
+            <button class="key" type="button" data-key="6" aria-label="6, MNO"><span class="digit">6</span><span class="letters">MNO</span></button>
+            <button class="key" type="button" data-key="7" aria-label="7, PQRS"><span class="digit">7</span><span class="letters">PQRS</span></button>
+            <button class="key" type="button" data-key="8" aria-label="8, TUV"><span class="digit">8</span><span class="letters">TUV</span></button>
+            <button class="key" type="button" data-key="9" aria-label="9, WXYZ"><span class="digit">9</span><span class="letters">WXYZ</span></button>
+            <button class="key" type="button" data-key="*" aria-label="Star"><span class="digit">*</span><span class="letters">&nbsp;</span></button>
+            <button class="key" type="button" data-key="0" aria-label="0"><span class="digit">0</span><span class="letters">+</span></button>
+            <button class="key" type="button" data-key="#" aria-label="Pound"><span class="digit">#</span><span class="letters">&nbsp;</span></button>
+          </div>
+          <button class="delete-key" id="delete-key" type="button" aria-label="Delete last character">⌫ &nbsp; Delete</button>
+          <p class="footer-note">Made with extra extra love just for you ♡</p>
+        </div>
+      </section>
+    </main>
+
+    <iframe id="surprise" title="The language of love" allow="fullscreen; autoplay" hidden></iframe>
+
+    <script>
+      const PASSCODE = "1920";
+      const experiencePath = "love-words-flower/love-flower-standalone.html";
+      const entered = [];
+      const dots = [...document.querySelectorAll(".dot")];
+      const dotsDisplay = document.getElementById("passcode-dots");
+      const message = document.getElementById("message");
+      const lockWindow = document.getElementById("lock-window");
+      const surprise = document.getElementById("surprise");
+      let opened = false;
+
+      function renderPasscode() {
+        dots.forEach((dot, index) => dot.classList.toggle("filled", index < entered.length));
+        dotsDisplay.setAttribute(
+          "aria-label",
+          `${entered.length} of 4 passcode characters entered`,
+        );
+      }
+
+      function unlock() {
+        if (opened) return;
+        opened = true;
+        surprise.src = experiencePath;
+        surprise.hidden = false;
+        document.body.classList.add("unlocked");
+        document.title = "The language of love";
+      }
+
+      function submitPasscode() {
+        if (entered.join("") === PASSCODE) {
+          unlock();
+          return;
+        }
+
+        message.textContent = "Oopsie, not quite! Try again, bacchaa 💗";
+        lockWindow.classList.remove("shake");
+        void lockWindow.offsetWidth;
+        lockWindow.classList.add("shake");
+        entered.length = 0;
+        renderPasscode();
+      }
+
+      function pressKey(key) {
+        if (opened || entered.length >= 4) return;
+        entered.push(key);
+        message.textContent = "";
+        renderPasscode();
+        if (entered.length === 4) submitPasscode();
+      }
+
+      document.getElementById("keypad").addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-key]");
+        if (button) pressKey(button.dataset.key);
+      });
+
+      document.getElementById("delete-key").addEventListener("click", () => {
+        if (opened) return;
+        entered.pop();
+        message.textContent = "";
+        renderPasscode();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (opened) return;
+        if (/^[0-9*#]$/.test(event.key)) {
+          event.preventDefault();
+          pressKey(event.key);
+        } else if (event.key === "Backspace") {
+          event.preventDefault();
+          entered.pop();
+          message.textContent = "";
+          renderPasscode();
+        }
+      });
+    </script>
+  </body>
+</html>
